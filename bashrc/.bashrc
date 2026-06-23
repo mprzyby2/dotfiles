@@ -15,7 +15,9 @@ source ~/.local/share/omarchy/default/bash/rc
 #
 # Set a custom prompt with the directory revealed (alternatively use https://starship.rs)
 # PS1="\W \[\e]0;\w\a\]$PS1"
+
 alias typora="typora --disable-gpu --enable-wayland-ime"
+alias photos-off="udisksctl unmount -b /dev/disk/by-uuid/fe1a1e50-afa9-4301-a843-e23ff885aa8b"
 
 # tat: tmux attach
 function tat {
@@ -61,14 +63,13 @@ export FZF_CTRL_T_OPTS="
     fi'
 "
 
-
 alias dirs="dirs -v -l"
 
 # yazi y function to quit in currently selected directory
 function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	command yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-	rm -f -- "$tmp"
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
 }
