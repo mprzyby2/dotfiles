@@ -1,0 +1,46 @@
+# Mount plugin
+[[mgr.prepend_keymap]]
+on = "M"
+run = "plugin mount"
+desc = "Mount manager"
+
+# Pokaż tagi podświetlonego pliku (--block żeby zobaczyć output)
+[[mgr.prepend_keymap]]
+on = ["T", "t"]
+# run = "shell 'tmsu tags %h | tr \" \" \"\n\" | less' --block"
+run = "plugin tmsu-tags"
+desc = "TMSU: pokaż tagi"
+
+# Dodaj tag z listy istniejących (fzf — wymaga --block bo interaktywne)
+[[mgr.prepend_keymap]]
+on = ["T", "a"]
+run = '''shell 'tmsu tag --tags="$(tmsu tags | fzf --prompt="Tag: ")" %s' --block'''
+desc = "TMSU: dodaj tag (fzf)"
+
+# Wpisz nowy tag ręcznie (fzf — wymaga --block)
+[[mgr.prepend_keymap]]
+on = ["T", "n"]
+run = '''shell 'tmsu tag --tags="$(echo | fzf --print-query --prompt="Nowy tag: ")" %s' --block'''
+desc = "TMSU: wpisz nowy tag"
+
+# Usuń wszystkie tagi (prosta komenda — bez --block)
+[[mgr.prepend_keymap]]
+on = ["T", "x"]
+run = "shell -- tmsu untag --all %s"
+desc = "TMSU: usuń wszystkie tagi"
+
+# Szybkie tagi — prosta składnia shell --
+[[mgr.prepend_keymap]]
+on = ["T", "h"]
+run = "shell -- tmsu tag %s home"
+desc = "TMSU: tag=home"
+
+[[mgr.prepend_keymap]]
+on = ["T", "w"]
+run = "shell -- tmsu tag %s work"
+desc = "TMSU: tag=work"
+
+[[mgr.prepend_keymap]]
+on = ["T", "!"]
+run = "shell -- tmsu tag %s ważny"
+desc = "TMSU: tag=ważny"
