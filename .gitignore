@@ -14,3 +14,4 @@ dotfiles.nix.old_wtf_is_this
 *.old
 *.bak
 *.bak.*
+/.opencode/plans/fix-outlook-opacity.md
