@@ -72,6 +72,12 @@ download = [
 image = [
 	{ run = "imv %s", desc = "imv", for = "linux", orphan = true },
 ]
+# swayimg = [
+#   { run = 'swayimg "%1"', orphan = true, desc = "swayimg", for = "linux" },
+# ]
+swayimg = [
+  { run = "swayimg %s", orphan = true, desc = "swayimg", for = "linux" },
+]
 typora = [
     { run = "typora %s", desc = "Typora", for = "linux", orphan = true },
 ]
@@ -91,7 +97,8 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
-	{ mime = "image/*", use = [ "image", "reveal" ] },
+	# { mime = "image/*", use = [ "image", "reveal" ] },
+	{ mime = "image/*", use = [ "swayimg", "imv", "reveal" ] },
 	# Media
 	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
 	# Code
