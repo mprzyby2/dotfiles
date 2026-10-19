@@ -3,6 +3,7 @@
 -- Add any additional keymaps here
 -- Crate task or checkbox lamw26wmal
 -- These are marked with <leader>x using bullets.vim
+
 vim.keymap.set({ "n", "i" }, "<M-l>", function()
   -- Get the current line/row/column
   local cursor_pos = vim.api.nvim_win_get_cursor(0)
@@ -38,7 +39,7 @@ vim.keymap.set({ "n", "i" }, "<M-l>", function()
   vim.api.nvim_set_current_line(final_line)
   -- "- [ ] " is 6 characters
   vim.api.nvim_win_set_cursor(0, { row, 6 })
-end, { desc = "Convert bullet to a task or insert new task bullet" })
+end, { desc = "Convert bullet to a task/checkbox or insert new task bullet" })
 
 -- HACK: Manage Markdown tasks in Neovim similar to Obsidian | Telescope to List Completed and Pending Tasks
 -- https://youtu.be/59hvZl077hM
@@ -49,6 +50,7 @@ end, { desc = "Convert bullet to a task or insert new task bullet" })
 -- appended to it at the top lamw25wmal
 --
 -- If an item is moved to that heading, it will be added the `done` label
+
 vim.keymap.set("n", "<M-x>", function()
   -- Customizable variables
   -- NOTE: Customize the completion label
@@ -243,7 +245,7 @@ vim.keymap.set("n", "<M-x>", function()
   -- "Update" saves only if the buffer has been modified since the last save
   vim.cmd("silent update")
   vim.cmd("loadview")
-end, { desc = "[P]Toggle task and move it to 'done'" })
+end, { desc = "[P]Toggle task/checkbox and move it to 'done'" })
 
 vim.defer_fn(function()
   vim.keymap.set("n", "z=", function()
