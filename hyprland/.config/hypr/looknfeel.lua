@@ -41,19 +41,19 @@ hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 4, bezier = "easeInO
 
 -- hyprfocus plugin (hyprwm/hyprland-plugins): slide the focused window on
 -- focus change, instead of the choppier shrink animation.
-hl.config({
-	plugin = {
-		hyprfocus = {
-			enable = true,
-			animate_floating = true,
-			keyboard_focus_animation = "slide",
-			mouse_focus_animation = "slide",
-			slide_height = 3,
-		},
-	},
-})
-hl.animation({ leaf = "hyprfocusIn", enabled = true, speed = 2, bezier = "easeInOutCubic" })
-hl.animation({ leaf = "hyprfocusOut", enabled = true, speed = 2, bezier = "easeInOutCubic" })
+-- hl.config({
+-- 	plugin = {
+-- 		hyprfocus = {
+-- 			enable = true,
+-- 			animate_floating = true,
+-- 			keyboard_focus_animation = "slide",
+-- 			mouse_focus_animation = "slide",
+-- 			slide_height = 3,
+-- 		},
+-- 	},
+-- })
+-- hl.animation({ leaf = "hyprfocusIn", enabled = true, speed = 2, bezier = "easeInOutCubic" })
+-- hl.animation({ leaf = "hyprfocusOut", enabled = true, speed = 2, bezier = "easeInOutCubic" })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#layout
 -- hl.config({
