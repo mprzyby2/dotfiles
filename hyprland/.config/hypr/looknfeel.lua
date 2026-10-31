@@ -13,11 +13,11 @@ hl.config({
 hl.config({
 	decoration = {
 		-- Use round window corners.
-		rounding = 13,
+		rounding = 19,
 
 		-- Dim unfocused windows.
-		dim_inactive = true,
-		dim_strength = 0.25,
+		dim_inactive = false,
+		dim_strength = 0.12,
 	},
 })
 
@@ -70,3 +70,8 @@ hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 4, bezier = "easeInO
 --     column_width = 0.97,
 --   },
 -- })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
