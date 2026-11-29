@@ -13,7 +13,7 @@ variant="$(setting kb_variant)"
 options="$(setting kb_options)"
 [[ $layout == "pl,de" ]] || fail "kb_layout is '$layout'"
 [[ $variant == ",us" ]] || fail "kb_variant is '$variant'"
-[[ ,$options, == *,grp:ctrls_toggle,* ]] || fail "layout toggle missing"
+[[ ,$options, == *,grp:caps_toggle,* ]] || fail "layout toggle missing"
 
 keymap="$(xkbcli compile-keymap --layout "$layout" --variant "$variant" --options "$options")"
 for symbol in adiaeresis odiaeresis udiaeresis Adiaeresis Odiaeresis Udiaeresis ssharp; do

@@ -8,10 +8,10 @@ hl.config({
 		--     -- Use multiple keyboard layouts and switch between them with Left Alt + Right Alt.
 		--     kb_layout = "us,dk,eu",
 		--     kb_options = "compose:caps,shift:both_capslock_cancel,grp:alts_toggle",
-		-- Polish is the default; press both Ctrl keys to switch to German (US).
+		-- Polish is the default; press Caps Lock to switch to German (US).
 		kb_layout = "pl,de",
 		kb_variant = ",us",
-		kb_options = "shift:both_capslock_cancel,grp:ctrls_toggle",
+		kb_options = "shift:both_capslock_cancel,grp:caps_toggle",
 		--
 		--     -- Use a specific keyboard variant if needed (e.g. intl for international keyboards).
 		--     kb_variant = "intl",

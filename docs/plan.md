@@ -29,3 +29,8 @@ Ryzyko: błąd w konfiguracji. Weryfikacja: `hyprctl reload` i `hyprctl configer
 
 ## Uwaga
 `bindings.lua` ma niezacommitowane zmiany użytkownika; nie trafią do commitów tego zadania.
+
+## Zmiana skrótu (zaakceptowana, zastępuje przełącznik Ctrl+Ctrl)
+Klawiatura ma tylko lewy Ctrl, więc `grp:ctrls_toggle` nie da się użyć.
+Propozycja: `grp:caps_toggle` (Caps Lock przełącza układ).
+Caps Lock jako blokada wielkich liter zostaje dostępny przez oba Shifty (`shift:both_capslock_cancel`).
